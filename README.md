@@ -347,38 +347,36 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 8: 
   Stop
 # Program:
+```c
 #include <stdio.h>
 #include <string.h>
+
 int main()
 {
     char str[200], words[50][50];
     int i, j, k = 0, w = 0, n;
+
     printf("Enter a string: ");
     scanf("%[^\n]s", str);
+
     // Split the string into words
     for (i = 0; str[i] != '\0'; i++)
     {
         if (str[i] == ' ')
         {
-            if (k > 0)                  // end of a word (ignores extra spaces)
-            {
-                words[w][k] = '\0';
-                w++;
-                k = 0;
-            }
+            words[w][k] = '\0';
+            w++;
+            k = 0;
         }
         else
         {
             words[w][k++] = str[i];
         }
     }
-    if (k > 0)                          // last word (no space after it)
-    {
-        words[w][k] = '\0';
-        w++;
-    }
-    n = w;
-    // Mark duplicate words by setting their first character to '\0'
+    words[w][k] = '\0';
+    n = w + 1;
+
+    // Mark duplicate words
     for (i = 0; i < n; i++)
     {
         if (words[i][0] == '\0')
@@ -386,23 +384,21 @@ int main()
         for (j = i + 1; j < n; j++)
         {
             if (strcmp(words[i], words[j]) == 0)
-            {
                 words[j][0] = '\0';
-            }
         }
     }
-    // Print only the unique words
+
+    // Print unique words
     printf("String with unique words: ");
     for (i = 0; i < n; i++)
     {
         if (words[i][0] != '\0')
-        {
             printf("%s ", words[i]);
-        }
     }
     printf("\n");
     return 0;
 }
+```
 # Output:
 <img width="1807" height="1678" alt="unique_words_program" src="https://github.com/user-attachments/assets/fafe1cd9-815b-4bb6-aeeb-3e875a255140" />
 
