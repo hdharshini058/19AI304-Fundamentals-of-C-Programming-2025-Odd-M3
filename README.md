@@ -400,7 +400,7 @@ int main()
 }
 ```
 # Output:
-```
+```c
 <img width="1807" height="1678" alt="unique_words_program" src="https://github.com/user-attachments/assets/fafe1cd9-815b-4bb6-aeeb-3e875a255140" />
 ```
 # Result: 
